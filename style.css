@@ -1,0 +1,326 @@
+@import url("https://fonts.googleapis.com/css2?family=Rubik+Wet+Paint&display=swap");
+
+body {
+  width: 100vw;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  background-image: url("imgs/real/cam1.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.left {
+  height: 100%;
+  width: 25%;
+  display: block;
+}
+.mid {
+  height: 100%;
+  width: 60%;
+  display: block;
+}
+right {
+  height: 100%;
+  width: 15%;
+  display: block;
+}
+.row-thin {
+  height: 25%;
+  width: 100%;
+}
+.row-wide {
+  height: calc(75% / 2);
+  width: 100%;
+}
+/* --------------------------------------img sizing stuff------------------------------------------------ */
+.tiny-img {
+  height: 15%;
+  width: 15%;
+  object-fit: contain;
+}
+.mid-img {
+  height: 50%;
+  width: 50%;
+  object-fit: contain;
+}
+.a-img {
+  height: 75%;
+  width: 75%;
+  object-fit: contain;
+}
+.inv-img {
+  height: 100%;
+  width: 100%;
+  object-fit: fill;
+}
+#andy1 {
+  position: absolute;
+  transform-origin: center;
+  top: 280px;
+  left: 580px;
+  width: 20%;
+  height: auto;
+}
+.hidden {
+  display: none;
+}
+.transparent-images {
+  height: 50%;
+  width: 100%;
+}
+/* opaque = not able to be seen through, the default opacity for elements is 1 */
+.translucent {
+  opacity: 0.5;
+}
+.smaller-img {
+  max-height: calc(100% / 3);
+  max-width: calc(100% / 3);
+}
+/* classes used to center images (or place images in top/bottom or left/right */
+/* justify-content == vertical; align-items == horizontal */
+.center-content {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+/* to get an image to flot infront of everything, use 'position' */
+/* https://www.w3schools.com/cssref/pr_class_position.asp */
+.floating {
+  position: absolute;
+  right: 0;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  margin: auto;
+}
+.clicky:hover {
+  cursor: pointer;
+}
+.clicky:active {
+  transform: scale(0.98);
+}
+.clickable:hover {
+  cursor: pointer;
+  filter: brightness(90%);
+}
+.clickable:active {
+  transform: scale(0.98);
+}
+
+/* ------------------------------------modals--------------------------------------------- */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  background-color: #1c1c1c;
+  opacity: 0.9;
+}
+.modal-door {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  /* background-image: #1c1c1c; */
+  opacity: 0.9;
+}
+/* Don't cover the entire screen */
+.modal-body1 {
+  width: 50%;
+  height: 80%;
+  background-color: black;
+  opacity: 1;
+  margin: 0;
+}
+.top-lock {
+  width: 100%;
+  height: 70%;
+  background-color: red;
+}
+.bottom-lock {
+  width: 100%;
+  height: 30%;
+  background-color: blue;
+  display: flex;
+}
+.bottom-box {
+  width: 25%;
+  height: 100%;
+}
+.answer {
+  width: 44px;
+  height: 44px;
+  text-align: center;
+  font-size: 20px;
+}
+.button {
+  width: 80px;
+  height: 44px;
+  text-align: center;
+  font-size: 20px;
+}
+.modal-row1 {
+  width: 100%;
+  height: 50%;
+  margin: 0;
+  display: flex;
+}
+.modal-box1 {
+  width: 50%;
+  height: 100%;
+  margin: 0;
+}
+.modal-note {
+  width: 25%;
+  height: 55%;
+  background-image: url("imgs/tests/note.png");
+  opacity: 1;
+  margin: 0;
+}
+.lock-container {
+  position: relative;
+}
+#dial {
+  position: absolute;
+  transform-origin: center;
+  top: 188px;
+  left: 40px;
+  width: 265px;
+  height: auto;
+  transform: rotate(5deg);
+}
+
+/* --------------------------------The Close Button-------------------------- */
+.close {
+  color: #aaaaaa;
+  position: fixed;
+  top: 1%;
+  right: 1%;
+  font-size: 50px;
+  font-weight: bold;
+}
+.close2 {
+  color: #aaaaaa;
+  position: fixed;
+  top: 1%;
+  right: 1%;
+  font-size: 100px;
+  font-weight: bold;
+}
+.close:hover,
+.close:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+.close2:hover,
+.close2:focus {
+  color: #000;
+  text-decoration: none;
+  cursor: pointer;
+}
+/* ------------------------------------colors--------------------------------------------- */
+.red {
+  background-color: #ca1b22;
+}
+.blue {
+  background-color: #0b69c0;
+}
+.light-grey {
+  background-color: #a9a9a9;
+}
+.dark-grey {
+  background-color: #707070;
+}
+
+/*-----------------------------------dialogue---------------------------------------- */
+.story-modal {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99999;
+  background: linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.35)),
+    url("images/Haunted Industrial Containment Lab.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  justify-content: center;
+  align-items: flex-end;
+  font-family: monospace;
+  color: white;
+}
+
+.story-content {
+  position: relative;
+  width: 90%;
+  max-width: 1100px;
+  margin-bottom: 4vh;
+  padding: 25px 35px;
+  box-sizing: border-box;
+  font-family: "Rubik Wet Paint", cursive;
+  background: rgba(10, 13, 11, 0.95);
+  border: 2px solid #819477;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.story-scene {
+  display: none;
+  min-height: 110px;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.story-scene.active {
+  display: flex;
+}
+
+.story-indicator {
+  color: #a6c49b;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.story-scene p {
+  font-size: 21px;
+  line-height: 1.6;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+#storyContinue {
+  display: block;
+  margin: 15px 0 0 auto;
+  padding: 12px 25px;
+  background: #354b35;
+  color: #d8e8ce;
+  border: 1px solid #8da77e;
+  border-radius: 5px;
+  font-family: monospace;
+  font-size: 15px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+#storyContinue:hover {
+  background: #526d4b;
+  box-shadow: 0 0 15px rgba(140, 200, 120, 0.5);
+  transform: scale(1.04);
+}
+
+#storyContinue:active {
+  transform: scale(0.96);
+}
