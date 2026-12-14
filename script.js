@@ -294,7 +294,7 @@ function checkInput() {
     input_3.value === "41"
   ) {
     console.log("correct!!!");
-    window.location.href = "https://rfwql6.csb.app/";
+    window.location.href = "https://its-miss-arii.github.io/Digital-Escape-Room/";
   } else {
     console.log("wrong!!!");
   }
