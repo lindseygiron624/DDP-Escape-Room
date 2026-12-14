@@ -56,12 +56,49 @@ right {
   width: 100%;
   object-fit: fill;
 }
+.qte-target {
+  width: 100px;
+  height: auto;
+  cursor: pointer;
+}
+#cat1 {
+  top: 200px;
+  left: 580px;
+  position: absolute;
+}
+#cat2 {
+  top: 850px;
+  left: 1100px;
+  position: absolute;
+}
+#cat3 {
+  top: 400px;
+  left: 280px;
+  position: absolute;
+}
+#cat4 {
+  top: 280px;
+  left: 1500px;
+  position: absolute;
+}
+#cat5 {
+  top: 300px;
+  left: 1000px;
+  position: absolute;
+}
 #andy1 {
   position: absolute;
   transform-origin: center;
   top: 280px;
   left: 580px;
   width: 20%;
+  height: auto;
+}
+#andy-d {
+  position: absolute;
+  transform-origin: center;
+
+  width: 30%;
   height: auto;
 }
 .hidden {
@@ -141,15 +178,20 @@ right {
   opacity: 1;
   margin: 0;
 }
+.modal-row2 {
+  width: 100%;
+  height: 20%;
+  background-color: rgb(74, 77, 75);
+}
 .top-lock {
   width: 100%;
   height: 70%;
-  background-color: red;
+  background-color: grey;
 }
 .bottom-lock {
   width: 100%;
   height: 30%;
-  background-color: blue;
+  background-color: rgb(61, 61, 64);
   display: flex;
 }
 .bottom-box {
@@ -170,7 +212,7 @@ right {
 }
 .modal-row1 {
   width: 100%;
-  height: 50%;
+  height: 40%;
   margin: 0;
   display: flex;
 }
@@ -180,11 +222,16 @@ right {
   margin: 0;
 }
 .modal-note {
-  width: 25%;
-  height: 55%;
-  background-image: url("imgs/tests/note.png");
-  opacity: 1;
-  margin: 0;
+  width: 400px;
+  height: 500px;
+
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 .lock-container {
   position: relative;
@@ -229,19 +276,12 @@ right {
   cursor: pointer;
 }
 /* ------------------------------------colors--------------------------------------------- */
-.red {
-  background-color: #ca1b22;
-}
-.blue {
-  background-color: #0b69c0;
-}
 .light-grey {
   background-color: #a9a9a9;
 }
 .dark-grey {
   background-color: #707070;
 }
-
 /*-----------------------------------dialogue---------------------------------------- */
 .story-modal {
   display: flex;
@@ -323,4 +363,20 @@ right {
 
 #storyContinue:active {
   transform: scale(0.96);
+}
+/*-----------------------------------timer---------------------------------------- */
+#timerContainer {
+  position: absolute;
+  top: 50px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 20px;
+  background-color: grey;
+  border: 2px solid white;
+}
+#timerBar {
+  width: 100%;
+  height: 100%;
+  background-color: red;
 }
