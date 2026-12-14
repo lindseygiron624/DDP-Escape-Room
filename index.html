@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>escapeRoom4</title>
+    <title>escapeRoom4 FINAL</title>
     <!--  FAVICON = https://www.w3schools.com/html/html_favicon.asp  -->
     <link rel="icon" type="image/x-icon" href="" />
     <link rel="stylesheet" href="style.css" />
@@ -21,22 +21,31 @@
       <img src=imgs/tests/empty-box.png id="" draggable="false" class="inv-img clickable" onclick="openCameras()" />
      </div>
      <div class="row-wide">
-     <!-- <img src=imgs/tests/crumple-note.png draggable="false" id="" class="tiny-img clickable" onclick="showModal('noteModal')"/> -->
-       <img src="imgs/real/evil_andy.png" id="andy1" class="hidden clickable"/> 
+       <img src="imgs/real/evil_andy.png" id="andy1" class="hidden"/> 
+       <img src="imgs/real/defeat_andy.png" id="andy-d" class="hidden clickable" onclick="showModal('noteModal')"/> 
+       <div id="qteArea" class="hidden">
+        <div id="timerContainer">
+          <div id="timerBar"></div>
+        </div>
+        <img src="imgs/real/cat-head1.png" id="cat1" class="hidden qte-target" onclick="hitTarget(1)">
+        <img src="imgs/real/cat-head2.png" id="cat2" class="hidden qte-target" onclick="hitTarget(2)">
+        <img src="imgs/real/cat-head3.png" id="cat3" class="hidden qte-target" onclick="hitTarget(3)">
+        <img src="imgs/real/cat-head4.png" id="cat4" class="hidden qte-target" onclick="hitTarget(4)">
+        <img src="imgs/real/cat-head5.png" id="cat5" class="hidden qte-target" onclick="hitTarget(5)">
+      </div>
      </div>
      </div>
      <div class="right"></div>
      </div>
-  </div>
-
+    </div>
   <!--------------------------------MODALS------------------------------------->
+  <!------------------------------dialogue------------------------------------->
   <div id="storyModal" class="story-modal">
     <div class="story-content">
       <div class="story-scene active">
         <div class="story-indicator" id="storyIndicator">1 / 2</div>
         <p id="storyText"></p>
       </div>
-  
       <button id="storyContinue" onclick="dialogueInstructions()">
         CONTINUE →
       </button>
@@ -62,60 +71,60 @@
           <img src=imgs/tests/cBottomR.jpg draggable="false" id="BR" class="clicky a-img" onclick="rotateImage('BR')" />
         </div>
       </div>
+      <div class="modal-row2 center-content">
+        <button class="button" onclick="restartPuzzle()">Restart</button> 
+        </div>
+      </div>
     </div>
   </div>
   <!----------------------------------door------------------------------------->
   <div class="modal center-content" id="nxtRoom">
     <span class="close" onclick="hideModal('nxtRoom')">&times;</span>
-  
     <div class="modal-body1">
       <div class="top-lock center-content">
         <div class="lock-container">
           <img src="imgs/real/lock.png" draggable="false" id="lock" />
-    
           <img src="imgs/real/nu_spinny.png" draggable="false" id="dial" onmousedown="startSpin()" onmouseup="stopSpin()"
           onmouseleave="stopSpin()"/>
         </div>
       </div>
       <div class="bottom-lock">
-        <div class="bottom-box center-content red">
+        <div class="bottom-box center-content">
           <input type="text" autocomplete="off" class="answer" id="ans1">
         </div>
         <div class="bottom-box center-content">
           <input type="text" autocomplete="off" class="answer" id="ans2">
         </div>
-        <div class="bottom-box center-content red">
+        <div class="bottom-box center-content">
           <input type="text" autocomplete="off" class="answer" id="ans3">
         </div>
-
         <div class="bottom-box center-content ">
-  
           <button class="button" value="Submit" onclick="checkInput()">Submit</button> 
         </div>
       </div>
-
-    
     </div>
-    
   </div>
   <!----------------------------------note--------------------------------------->
   <div class="modal center-content" id="noteModal">
     <span class="close" onclick="hideModal('noteModal')">&times;</span>
-    <div class="modal-note center-content a-img">
-      <h1> 2 clicks, 3 clicks, 
-           1 click, 3 clicks </h1>
+    <div class="modal-note center-content">
+     <img src="imgs/tests/crumple-note.png" id="crump" onclick="changeNote()"></div>
     </div> 
   </div>
-  <!-----------------------------------andy-------------------------------------->
-  <div class="modal center-content" id="aModal">
-    <span class="close2" onclick="hideModal('aModal')">&times;</span>
-    <h1>"Nothing..."</h1>
+  <!------------------------------game over!------------------------------------->
+  <div class="modal center-content" id="gameOverModal">
+    <div class="modal-body1 center-content">
+      <div class="top-lock center-content">
+      <h1>GAME OVER</h1>
+      <p>Andy got you!</p>
+      <button class="button" onclick="restartGame()">Try Again</button>
+      </div>
+    </div>
   </div>
-
  <!-------------------------------^MODALS^------------------------------------>
  <audio src="sounds/click.mp3" id="click"></audio>
-
  <audio src="sounds/dial-spin.mp3" id="spin" loop></audio>
+ <audio id="backgroundMusic" src="sounds/bg_music.mp3" loop preload="auto"></audio>
 
     <script src="script.js"></script>
   </body>
